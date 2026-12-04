@@ -62,17 +62,17 @@ export function EtfCalculatorTemplate({
     [rawAmountInput],
   );
 
-  // Sync URL query params so reload or link-sharing restores SSR state
+  // Query params are only consumed once during the server render. Strip them
+  // from the address bar after hydration so the URL stays clean, and avoid
+  // writing state changes back into it.
   useEffect(() => {
-    const params = new URLSearchParams();
-    if (rawAmountInput.trim() !== "") {
-      params.set("amount", rawAmountInput.trim());
-    }
-    params.set("mode", dataMode);
-    params.set("sort", sortMode);
-    const nextUrl = `?${params.toString()}`;
-    window.history.replaceState(null, "", nextUrl);
-  }, [rawAmountInput, dataMode, sortMode]);
+    if (window.location.search === "") return;
+    window.history.replaceState(
+      null,
+      "",
+      window.location.pathname + window.location.hash,
+    );
+  }, []);
 
   useEffect(() => {
     return () => {
