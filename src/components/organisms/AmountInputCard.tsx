@@ -38,7 +38,7 @@ export function AmountInputCard({
           >
             輸入美金總金額 (USD)
           </label>
-          <Button variant="ghost" onClick={onClearAmount}>
+          <Button variant="clear" onClick={onClearAmount}>
             清空
           </Button>
         </div>

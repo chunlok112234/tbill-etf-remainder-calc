@@ -12,7 +12,6 @@ export function DisclaimerFooter() {
           年期國債，價格會隨利率預期微幅波動，若純粹作現金停泊可優先比較其餘四隻。
         </p>
       </div>
-      <div className="text-slate-400 shrink-0">嚴格鎖定 / 即時行情雙模式</div>
     </footer>
   );
 }

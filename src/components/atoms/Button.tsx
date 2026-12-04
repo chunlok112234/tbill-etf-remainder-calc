@@ -7,7 +7,8 @@ export type ButtonVariant =
   | "tabActive"
   | "tabActiveSky"
   | "tabInactive"
-  | "refresh";
+  | "refresh"
+  | "clear";
 
 const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
   ghost:
@@ -24,6 +25,8 @@ const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
     "flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer",
   refresh:
     "shrink-0 inline-flex items-center gap-1 font-bold text-sky-700 bg-white hover:bg-sky-100 border border-sky-200 px-2.5 py-1 rounded-lg transition active:scale-95 disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed",
+  clear:
+    "text-xs text-red-500 hover:text-red-700 transition px-2 py-1 rounded-md hover:bg-red-50 cursor-pointer",
 };
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
