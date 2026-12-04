@@ -110,8 +110,11 @@ pnpm run dev
 # 執行 ESLint 檢查
 pnpm run lint
 
-# 執行生產環境建置
+# 執行生產環境建置（產生 Cloudflare Workers 的 OpenNext 打包）
 pnpm run build
+
+# 只編譯 Next.js（open-next.config.ts 會呼叫此指令）
+pnpm run build:next
 
 # 啟動生產環境 SSR 伺服器
 pnpm run start

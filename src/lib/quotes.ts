@@ -2,7 +2,7 @@ import { ETFS } from "@/constants/etfs";
 import { formatTimeZh } from "@/lib/formatters";
 import type { RealtimePrices, RealtimeQuotesPayload } from "@/types/etf";
 
-const QUOTE_TIMEOUT_MS = 7500;
+const QUOTE_TIMEOUT_MS = 4000;
 
 interface YahooChartResponse {
   chart?: {

@@ -55,6 +55,7 @@ export function EtfCalculatorTemplate({
 
   const inputRef = useRef<HTMLInputElement | null>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
+  const hasRequestedInitialQuotes = useRef(false);
 
   const parsedAmount = useMemo(
     () => sanitizeAmount(rawAmountInput),
@@ -114,6 +115,20 @@ export function EtfCalculatorTemplate({
       }
     }
   }, []);
+
+  // Quotes are fetched client-side on first load when realtime mode is active,
+  // so the server render never waits on an upstream quote API.
+  useEffect(() => {
+    if (hasRequestedInitialQuotes.current) return;
+    hasRequestedInitialQuotes.current = true;
+    if (dataMode !== "realtime") return;
+
+    const timer = window.setTimeout(() => {
+      void fetchQuotesFromApi();
+    }, 0);
+
+    return () => window.clearTimeout(timer);
+  }, [dataMode, fetchQuotesFromApi]);
 
   const handleChangeMode = useCallback(
     (nextMode: DataMode) => {
