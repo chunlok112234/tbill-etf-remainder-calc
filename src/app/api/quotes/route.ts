@@ -1,5 +1,6 @@
 import { connection } from "next/server";
 import { NextResponse } from "next/server";
+import { ETFS } from "@/constants/etfs";
 import { fetchAllEtfQuotes } from "@/lib/quotes";
 
 export async function GET() {
@@ -22,7 +23,7 @@ export async function GET() {
       {
         prices: {},
         updatedAt: "",
-        failedTickers: ["VBIL", "SHY", "SHV", "BIL", "SGOV"],
+        failedTickers: ETFS.map((etf) => etf.ticker),
         error: message,
       },
       {

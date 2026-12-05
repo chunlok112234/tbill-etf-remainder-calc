@@ -10,7 +10,7 @@ A **Next.js (App Router + SSR)**, **TypeScript**, and **Tailwind CSS** web appli
 
 - **Server-Side Rendering (SSR)**: Initial calculations and HTML are rendered on the server. URL query parameters (`?amount=10000&mode=locked&sort=remainder`) stay synchronized with the UI so page reloads and shared links are directly server-rendered with the requested state.
 - **Dual Price Source Modes**:
-  - **🔒 Locked Multiplier Mode**: Compares against fixed integer reference divisors (`VBIL $76`, `SHY $82`, `SHV $111`, `BIL $92`, `SGOV $101`).
+  - **🔒 Locked Multiplier Mode**: Compares against fixed integer reference divisors (`VBIL $76`, `TBIL $51`, `SHV $111`, `BIL $92`, `SGOV $101`).
   - **🌐 Real-Time Quote Mode**: Uses a Next.js server-side Route Handler (`GET /api/quotes`) to fetch live ETF market prices directly from the backend, eliminating browser CORS proxy hacks.
 - **Automatic Ranking & Winner Summary**:
   - Identifies the ETF(s) with the lowest remainder, including tie-handling.
@@ -25,7 +25,7 @@ A **Next.js (App Router + SSR)**, **TypeScript**, and **Tailwind CSS** web appli
 | Ticker | Name | Maturity | Category | Locked Multiplier |
 | --- | --- | --- | --- | --- |
 | **VBIL** | Vanguard 0-3 Month Treasury Bill ETF | 0–3 Months | Ultra-short (cash-like) | `$76` |
-| **SHY** | iShares 1-3 Year Treasury Bond ETF | 1–3 Years | Short-term Treasury | `$82` |
+| **TBIL** | US Treasury 3 Month Bill ETF | 3 Months | Ultra-short (cash-like) | `$51` |
 | **SHV** | iShares Short Treasury Bond ETF | 0–1 Year | Ultra-short (cash-like) | `$111` |
 | **BIL** | SPDR Bloomberg 1-3 Month T-Bill ETF | 1–3 Months | Ultra-short (cash-like) | `$92` |
 | **SGOV** | iShares 0-3 Month Treasury Bond ETF | 0–3 Months | Ultra-short (cash-like) | `$101` |
@@ -70,7 +70,9 @@ src/
 │   └── templates/                   # Page layout & client state coordination
 │       └── EtfCalculatorTemplate.tsx
 ├── constants/
-│   └── etfs.ts                      # ETF definitions, quick presets, defaults
+│   └── etfs.ts                      # Loads ETF list from JSON; quick presets and defaults
+├── data/
+│   └── etfs.json                    # ETF definitions (ticker, name, maturity, locked multiplier)
 ├── lib/
 │   ├── calculator.ts                # Pure allocation, ranking, and summary logic
 │   ├── formatters.ts                # USD, divisor, percentage, and time formatters
@@ -131,7 +133,7 @@ Fetches live quotes for all five ETFs in parallel on the server and returns JSON
 {
   "prices": {
     "VBIL": 75.58,
-    "SHY": 82.45,
+    "TBIL": 50.94,
     "SHV": 110.42,
     "BIL": 91.63,
     "SGOV": 100.51

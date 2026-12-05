@@ -1,4 +1,5 @@
 import {
+  ETFS,
   REMAINDER_EQUALITY_TOLERANCE,
   SHARE_FLOAT_TOLERANCE,
   ZERO_REMAINDER_DISPLAY_THRESHOLD,
@@ -231,8 +232,7 @@ export function buildWinnerSummary(params: {
     if (isFetchingRealtime) {
       return {
         headline: "正在抓取即時報價，請稍候...",
-        subtext:
-          "正在向外部公開市場資料源請求 VBIL、SHY、SHV、BIL、SGOV 最新股價。",
+        subtext: `正在向外部公開市場資料源請求 ${ETFS.map((etf) => etf.ticker).join("、")} 最新股價。`,
         remainderStat: "--",
         utilizationStat: "--",
       };

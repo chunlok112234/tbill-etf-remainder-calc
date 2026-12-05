@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Noto_Sans_TC } from "next/font/google";
+import { ETFS } from "@/constants/etfs";
 import "./globals.css";
 
 const inter = Inter({
@@ -17,8 +18,7 @@ const notoSansTc = Noto_Sans_TC({
 
 export const metadata: Metadata = {
   title: "美債 ETF 整股餘數計算與比較器",
-  description:
-    "懶人整股資金配置工具 · 支援鎖定倍數與即時抓價雙模式，自動找出剩餘零錢最少的美債 ETF 標的（VBIL、SHY、SHV、BIL、SGOV）。",
+  description: `懶人整股資金配置工具 · 支援鎖定倍數與即時抓價雙模式，自動找出剩餘零錢最少的美債 ETF 標的。`,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
