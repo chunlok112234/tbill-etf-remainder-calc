@@ -17,18 +17,18 @@ export function ReadonlyDivisorBadge({
 }: ReadonlyDivisorBadgeProps) {
   if (dataMode === "locked") {
     return (
-      <div className="flex items-center justify-between rounded-xl border border-slate-200/90 bg-slate-50/80 px-3 py-2.5 select-none">
+      <div className="flex flex-col items-start gap-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-0 rounded-xl border border-slate-200/90 bg-slate-50/80 px-2.5 sm:px-3 py-2.5 select-none">
         <div className="flex flex-col">
           <span className="text-xs font-extrabold text-slate-800 tracking-wide">
             {etf.ticker}
           </span>
           <span className="text-[10px] text-slate-400">鎖定倍數</span>
         </div>
-        <div className="inline-flex items-center gap-1 bg-white border border-slate-200 px-2.5 py-1 rounded-lg shadow-2xs">
+        <div className="inline-flex max-w-full items-center gap-1 bg-white border border-slate-200 px-2 sm:px-2.5 py-1 rounded-lg shadow-2xs">
           <span className="text-xs" aria-hidden="true">
             🔒
           </span>
-          <span className="text-sm font-extrabold font-mono text-slate-900">
+          <span className="text-[13px] sm:text-sm font-extrabold font-mono whitespace-nowrap text-slate-900">
             ${etf.lockedMultiplier}
           </span>
         </div>
@@ -50,7 +50,7 @@ export function ReadonlyDivisorBadge({
 
   return (
     <div
-      className={`flex items-center justify-between rounded-xl border px-3 py-2.5 select-none ${containerTone}`}
+      className={`flex flex-col items-start gap-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-0 rounded-xl border px-2.5 sm:px-3 py-2.5 select-none ${containerTone}`}
     >
       <div className="flex flex-col">
         <span className="text-xs font-extrabold text-slate-800 tracking-wide">
@@ -58,12 +58,12 @@ export function ReadonlyDivisorBadge({
         </span>
         <span className="text-[10px] text-slate-400">即時市價</span>
       </div>
-      <div className="inline-flex items-center gap-1 bg-white border border-sky-200 px-2.5 py-1 rounded-lg shadow-2xs">
+      <div className="inline-flex max-w-full items-center gap-1 bg-white border border-sky-200 px-2 sm:px-2.5 py-1 rounded-lg shadow-2xs">
         <span className="text-xs" aria-hidden="true">
           🌐
         </span>
         <span
-          className={`text-sm font-extrabold font-mono ${
+          className={`text-[13px] sm:text-sm font-extrabold font-mono whitespace-nowrap ${
             hasPrice ? "text-sky-800" : "text-slate-400"
           }`}
         >
