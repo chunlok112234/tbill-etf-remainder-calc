@@ -1,6 +1,7 @@
 import { Badge } from "@/components/atoms/Badge";
 import { Card } from "@/components/atoms/Card";
 import {
+  formatDivisorDisplay,
   formatInteger,
   formatPercent,
   formatUSD,
@@ -46,12 +47,9 @@ export function EtfComparisonTable({
           </thead>
           <tbody className="divide-y divide-slate-100 text-sm">
             {items.map((item) => {
-              const divisorCell =
-                dataMode === "locked"
-                  ? `🔒 $${item.lockedMultiplier}`
-                  : item.valid && item.divisor !== null
-                    ? `🌐 $${item.divisor.toFixed(2)}`
-                    : "--";
+              const divisorCell = formatDivisorDisplay(item.divisor, dataMode, {
+                prefixOnEmpty: false,
+              });
 
               return (
                 <tr

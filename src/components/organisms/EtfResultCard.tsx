@@ -3,6 +3,7 @@ import { Card } from "@/components/atoms/Card";
 import { ProgressBar } from "@/components/atoms/ProgressBar";
 import { StatMetricBox } from "@/components/molecules/StatMetricBox";
 import {
+  formatDivisorDisplay,
   formatInteger,
   formatPercent,
   formatUSD,
@@ -63,10 +64,9 @@ export function EtfResultCard({
     );
   };
 
-  const divisorText =
-    dataMode === "locked"
-      ? `🔒 鎖定 $${item.lockedMultiplier}`
-      : `🌐 市價 ${item.valid && item.divisor !== null ? `$${item.divisor.toFixed(2)}` : "--"}`;
+  const divisorText = formatDivisorDisplay(item.divisor, dataMode, {
+    label: true,
+  });
 
   return (
     <Card
